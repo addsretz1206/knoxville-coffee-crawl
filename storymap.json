@@ -32,7 +32,7 @@
         "media": {
           "url": "images/jfg.jpeg",
           "credit": "Photo: Google Images",
-          "caption": "The JFG Coffee building with its rooftop signs",
+          "caption": "",
           "alt": "The white JFG Coffee building with large rooftop signs reading “JFG Coffee” and “The Best Part of the Meal.”"
         },
         "location": {
@@ -57,7 +57,7 @@
         "media": {
           "url": "images/old-city-java.jpeg",
           "credit": "Photo: Google Images",
-          "caption": "Inside Old City Java",
+          "caption": "",
           "alt": "A café room with teal walls, wooden doors, small round tables and black pendant lamps under a dark painted ceiling."
         },
         "location": {
@@ -82,7 +82,7 @@
         "media": {
           "url": "images/kbrew.jpeg",
           "credit": "Photo: Google Images",
-          "caption": "The counter at K Brew Downtown",
+          "caption": "",
           "alt": "The K Brew Downtown counter with a sandwich menu board, pastries and an espresso machine."
         },
         "location": {
@@ -107,7 +107,7 @@
         "media": {
           "url": "images/honeybee-inside.jpeg",
           "credit": "Photo: Google Images",
-          "caption": "Inside Honeybee Coffee Co.",
+          "caption": "",
           "alt": "People working on laptops and talking at tables and couches in a bright café with big wood-framed windows and hanging plants."
         },
         "location": {
@@ -132,7 +132,7 @@
         "media": {
           "url": "images/awaken.jpeg",
           "credit": "Photo: Google Images",
-          "caption": "Seasonal drinks at Awaken Coffee",
+          "caption": "",
           "alt": "Four frozen coffee drinks topped with whipped cream in mason jars, in front of a barista wearing an Awaken Coffee Knoxville shirt."
         },
         "location": {
@@ -157,7 +157,7 @@
         "media": {
           "url": "images/capybara.jpeg",
           "credit": "Photo: Google Images",
-          "caption": "Iced drinks at Capybara Coffee",
+          "caption": "",
           "alt": "Two iced coffees in mason-jar mugs on a wooden board, with the Capybara Coffee counter in the background."
         },
         "location": {
@@ -182,7 +182,7 @@
         "media": {
           "url": "images/jacks.jpeg",
           "credit": "Photo: Google Images",
-          "caption": "The storefront at Jacks",
+          "caption": "",
           "alt": "The Jacks storefront, with the name painted on the window, a red door and a small table on the sidewalk."
         },
         "location": {
@@ -207,7 +207,7 @@
         "media": {
           "url": "images/treetop.jpeg",
           "credit": "Photo: Google Images",
-          "caption": "Drinks from Treetop Coffee Shop",
+          "caption": "",
           "alt": "A hand holding a hot cup and an iced coffee from Treetop Coffee Shop in front of green trees."
         },
         "location": {
@@ -232,7 +232,7 @@
         "media": {
           "url": "images/coffee360.jpeg",
           "credit": "Photo: Google Images",
-          "caption": "An iced latte at Coffee 360",
+          "caption": "",
           "alt": "A hand holding an iced latte in a Coffee 360 cup in front of the shop’s logo wall."
         },
         "location": {
@@ -257,7 +257,7 @@
         "media": {
           "url": "images/new-here.jpeg",
           "credit": "Photo: Google Images",
-          "caption": "Iced drinks at New Here Coffee",
+          "caption": "",
           "alt": "Three iced drinks, including a matcha latte, in cups printed with the New Here Coffee logo."
         },
         "location": {
