@@ -139,3 +139,7 @@ body.tour { margin: 0; color: var(--text); font: 18px/1.65 var(--body); }
   #storymap .vco-slidenav-next, #storymap .vco-slidenav-previous,
   #storymap .vco-slidenav-content-container { opacity: 1 !important; }
 }
+
+/* Instagram link with icon on shop slides */
+a.ig { display: inline-flex; align-items: center; gap: 6px; }
+a.ig svg { width: 1.15em; height: 1.15em; flex: none; }
