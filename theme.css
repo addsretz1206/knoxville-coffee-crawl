@@ -60,14 +60,14 @@ a:focus-visible, .text-version:focus-visible { outline: 3px solid var(--accent);
 .vco-storymap .vco-menubar .vco-menubar-button + .vco-menubar-button { background: var(--button); color: var(--on-button); }
 .vco-storymap .vco-menubar .vco-menubar-button:hover { background: var(--heading); color: var(--on-button); }
 
+.page-links { position: fixed; top: 10px; right: 12px; z-index: 1000; display: flex; gap: 8px; }
 .text-version {
-  position: fixed; top: 10px; right: 12px; z-index: 1000;
   background: var(--edge); color: var(--heading); padding: 6px 16px; border-radius: 999px;
   font: 700 14px/1.4 var(--body); text-decoration: none;
 }
 /* Phones: keep clear of the StoryMap menu bar */
 @media (max-width: 640px) {
-  .text-version { top: auto; bottom: 10px; }
+  .page-links { top: auto; bottom: 10px; }
   #storymap .vco-slide-content { padding-bottom: 56px; }
 }
 .text-version:hover { background: var(--heading); color: var(--on-button); }
@@ -143,3 +143,28 @@ body.tour { margin: 0; color: var(--text); font: 18px/1.65 var(--body); }
 /* Instagram link with icon on shop slides */
 a.ig { display: inline-flex; align-items: center; gap: 6px; }
 a.ig svg { width: 1.15em; height: 1.15em; flex: none; }
+
+/* ---------- Ratings page (ratings.html) ---------- */
+.ratings .lede { color: var(--text); }
+.shop-list { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 16px; }
+.shop { display: flex; gap: 16px; align-items: flex-start; background: var(--panel); border-radius: 12px; padding: 16px; }
+.shop img { width: 96px; height: 96px; object-fit: cover; border-radius: 8px; flex: none; }
+.shop-body { min-width: 0; }
+.shop h2 { font-size: 1.35rem; border: 0; padding: 0; margin: 0 0 4px; }
+.shop p { margin: 4px 0; }
+.score { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.cups::before {
+  content: "\2605\2605\2605\2605\2605"; letter-spacing: 2px; font-size: 1.1em;
+  background: linear-gradient(90deg, var(--accent) var(--pct), var(--edge) var(--pct));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.score .num { font-weight: 700; color: var(--heading); }
+.score .note, .addr { font-size: 0.9em; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ratings .shop p.social, .ratings .see { font-size: 0.95em; }
+.pick { background: var(--panel); border-left: 4px solid var(--matcha); border-radius: 0 12px 12px 0; padding: 4px 20px 12px; margin-top: 24px; }
+.pick h2 { border: 0; padding: 0; margin: 12px 0 4px; font-size: 1.4rem; }
+@media (max-width: 480px) {
+  .shop { gap: 12px; padding: 14px; }
+  .shop img { width: 72px; height: 72px; }
+}

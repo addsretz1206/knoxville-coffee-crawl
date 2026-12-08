@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coffee Shop Ratings</title>
+  <meta name="description" content="Every shop on the Knoxville Coffee Crawl in one place, sorted by Google Maps rating.">
+  <link rel="icon" href="images/coffee-pin.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="theme.css?v=3">
+</head>
+<body class="tour ratings">
+  <a class="skip" href="#list">Skip to the ratings</a>
+  <main>
+    <p><a href="index.html">&larr; Back to the interactive map</a></p>
+    <h1>Coffee Shop Ratings</h1>
+    <p class="lede">All eight shops on the crawl in one place, highest rated first. Ratings are from Google Maps as of November 2026.</p>
+    <div id="pick"></div>
+    <ol id="list" class="shop-list" aria-live="polite"><li>Loading the ratings&hellip;</li></ol>
+    <noscript><p>This page builds its content from <a href="storymap.json">storymap.json</a> and needs JavaScript.</p></noscript>
+  </main>
+  <script>
+    // Builds the list from storymap.json so ratings always match the map slides.
+    fetch('storymap.json')
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        var shops = [];
+        data.storymap.slides.forEach(function (s, i) {
+          var t = s.text.text;
+          var rating = /<b>Rating:<\/b>\s*([\d.]+)\/5/.exec(t);
+          if (!rating) return;
+          var note = /<b>Rating:<\/b>[^<]*\(Nov\. 2026;\s*([^)]+)\)/.exec(t);
+          var addr = /<b>Address:<\/b>\s*([^<]+)/.exec(t);
+          var social = t.match(/<p class="social">[\s\S]*?<\/p>/g) || [];
+          shops.push({
+            slide: i, name: s.text.headline, rating: parseFloat(rating[1]),
+            note: note ? note[1] : '', address: addr ? addr[1].trim() : '',
+            social: social.join(''), photo: s.media && s.media.url, alt: (s.media && s.media.alt) || ''
+          });
+        });
+        shops.sort(function (a, b) { return b.rating - a.rating || a.name.localeCompare(b.name); });
+
+        var list = document.getElementById('list');
+        list.removeAttribute('aria-live');
+        list.innerHTML = '';
+        shops.forEach(function (s) {
+          var pct = Math.round(s.rating / 5 * 100);
+          var li = document.createElement('li');
+          li.className = 'shop';
+          li.innerHTML =
+            (s.photo ? '<img src="' + s.photo + '" alt="" loading="lazy">' : '') +
+            '<div class="shop-body">' +
+              '<h2>' + s.name + '</h2>' +
+              '<p class="score"><span class="cups" style="--pct:' + pct + '%" aria-hidden="true"></span>' +
+                '<span class="num">' + s.rating.toFixed(1) + '</span><span class="sr">out of 5</span>' +
+                (s.note ? ' <span class="note">(' + s.note + ')</span>' : '') + '</p>' +
+              (s.address ? '<p class="addr">' + s.address + '</p>' : '') +
+              s.social +
+              '<p><a class="see" href="index.html?start_at_slide=' + s.slide + '">See it on the map &rarr;</a></p>' +
+            '</div>';
+          list.appendChild(li);
+        });
+      })
+      .catch(function () {
+        document.getElementById('list').innerHTML = '<li>Could not load the ratings.</li>';
+      });
+  </script>
+</body>
+</html>
